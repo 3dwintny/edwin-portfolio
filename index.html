@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edwin Mejía - FullStack Developer</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">&lt;EM&gt;</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">&lt;About&gt;</a></li>
+                <li><a href="#skills" class="nav-link">&lt;Skills&gt;</a></li>
+                <li><a href="#portfolio" class="nav-link">&lt;Portfolio&gt;</a></li>
+                <li><a href="#contact" class="nav-link">&lt;Contact&gt;</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Hi, I'm Edwin Mejía</h1>
+                <h2 class="hero-subtitle">FullStack Developer</h2>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToContact()">Contact me</button>
+                    <button class="btn btn-secondary" onclick="downloadCV()">Download CV</button>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <div class="character">
+                    <div class="character-avatar">
+                        <div class="avatar-circle">
+                            <img src="assets/images/profile.jpg" alt="Edwin Mejía" class="profile-image">
+                        </div>
+                        <div class="floating-elements">
+                            <div class="floating-element" style="--delay: 0s">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <div class="floating-element" style="--delay: 1s">
+                                <i class="fab fa-node-js"></i>
+                            </div>
+                            <div class="floating-element" style="--delay: 2s">
+                                <i class="fab fa-js-square"></i>
+                            </div>
+                            <div class="floating-element" style="--delay: 3s">
+                                <i class="fab fa-git-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="mailto:edwinmejia4556@gmail.com" class="social-icon" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/3dwintny" class="social-icon" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://wa.me/50257223341" class="social-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">&lt;About&gt;</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    Soy un desarrollador FullStack apasionado por crear soluciones digitales innovadoras y eficientes. 
+                    Con experiencia en el desarrollo de aplicaciones web modernas, me especializo en tecnologías tanto 
+                    del frontend como del backend. Mi enfoque se centra en escribir código limpio, escalable y mantenible, 
+                    siempre buscando las mejores prácticas y las tecnologías más actuales para entregar productos de alta calidad.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Experience Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">&lt;Skills & Experience&gt;</h2>
+            <p class="skills-intro">
+                Mi experiencia abarca el desarrollo completo de aplicaciones web, desde la interfaz de usuario hasta 
+                la infraestructura del servidor, pasando por la gestión de bases de datos y el despliegue de aplicaciones.
+            </p>
+
+            <!-- Tech Stack Skills -->
+            <div class="skills-category">
+                <h3 class="skills-subtitle">&lt;Tech stack skills&gt;</h3>
+                <div class="skills-grid">
+                    <!-- Backend Skills -->
+                    <div class="skill-category">
+                        <h4 class="category-title">Backend</h4>
+                        <div class="skill-items">
+                            <div class="skill-item" data-tech="Python">
+                                <i class="fab fa-python"></i>
+                                <span>Python</span>
+                            </div>
+                            <div class="skill-item" data-tech="DjangoRestFramework">
+                                <i class="fab fa-python"></i>
+                                <span>Django Rest Framework</span>
+                            </div>
+                            <div class="skill-item" data-tech="Node.js">
+                                <i class="fab fa-node-js"></i>
+                                <span>Node.js</span>
+                            </div>
+                            <div class="skill-item" data-tech="Express.js">
+                                <i class="fas fa-server"></i>
+                                <span>Express.js</span>
+                            </div>
+                            <div class="skill-item" data-tech="PHP">
+                                <i class="fab fa-php"></i>
+                                <span>PHP</span>
+                            </div>
+                            <div class="skill-item" data-tech="Laravel">
+                                <i class="fas fa-fire"></i>
+                                <span>Laravel</span>
+                            </div>
+                            <div class="skill-item" data-tech="MongoDB">
+                                <i class="fas fa-leaf"></i>
+                                <span>MongoDB</span>
+                            </div>
+                            <div class="skill-item" data-tech="SQL">
+                                <i class="fas fa-database"></i>
+                                <span>SQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frontend Skills -->
+                    <div class="skill-category">
+                        <h4 class="category-title">Frontend</h4>
+                        <div class="skill-items">
+                            <div class="skill-item" data-tech="React">
+                                <i class="fab fa-react"></i>
+                                <span>React</span>
+                            </div>
+                            <div class="skill-item" data-tech="Next.js">
+                                <i class="fab fa-js"></i>
+                                <span>Next.js</span>
+                            </div>
+                            <div class="skill-item" data-tech="JavaScript">
+                                <i class="fab fa-js-square"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="skill-item" data-tech="HTML5">
+                                <i class="fab fa-html5"></i>
+                                <span>HTML5</span>
+                            </div>
+                            <div class="skill-item" data-tech="CSS3">
+                                <i class="fab fa-css3-alt"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="skill-item" data-tech="Sass">
+                                <i class="fab fa-sass"></i>
+                                <span>Sass</span>
+                            </div>
+                            <div class="skill-item" data-tech="Bootstrap">
+                                <i class="fab fa-bootstrap"></i>
+                                <span>Bootstrap</span>
+                            </div>
+                            <div class="skill-item" data-tech="Tailwind">
+                                <i class="fas fa-wind"></i>
+                                <span>Tailwind CSS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DevOps Skills -->
+                    <div class="skill-category">
+                        <h4 class="category-title">DevOps & Tools</h4>
+                        <div class="skill-items">
+                            <div class="skill-item" data-tech="Git">
+                                <i class="fab fa-git-alt"></i>
+                                <span>Git</span>
+                            </div>
+                            <div class="skill-item" data-tech="GitHub">
+                                <i class="fab fa-github"></i>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="skill-item" data-tech="Docker">
+                                <i class="fab fa-docker"></i>
+                                <span>Docker</span>
+                            </div>
+                            <div class="skill-item" data-tech="AWS">
+                                <i class="fab fa-aws"></i>
+                                <span>AWS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Timeline -->
+            <div class="experience-section">
+                <h3 class="skills-subtitle">&lt;Experience&gt;</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h4>FullStack Developer</h4>
+                            <p>Desarrollo de aplicaciones web completas utilizando React, Node.js y bases de datos NoSQL</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-content">
+                            <h4>Backend Developer</h4>
+                            <p>Desarrollo de APIs RESTful con Express.js y MongoDB, implementación de autenticación JWT</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-content">
+                            <h4>Frontend Developer</h4>
+                            <p>Creación de interfaces de usuario responsivas con React, HTML5, CSS3 y JavaScript</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">&lt;Portfolio&gt;</h2>
+            <p class="portfolio-intro">
+                Una selección de mis proyectos más destacados, mostrando mi experiencia en diferentes tecnologías 
+                y mi capacidad para crear soluciones completas y funcionales.
+            </p>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i>
+                        <div class="card-links">
+                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">E-Commerce Platform</h3>
+                    <h4 class="card-subtitle">Product Description:</h4>
+                    <p class="card-description">
+                        Plataforma de comercio electrónico completa con carrito de compras, sistema de pagos, 
+                        panel de administración y gestión de inventario en tiempo real.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Stripe</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i>
+                        <div class="card-links">
+                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Task Management App</h3>
+                    <h4 class="card-subtitle">Product Description:</h4>
+                    <p class="card-description">
+                        Aplicación de gestión de tareas con autenticación de usuarios, colaboración en tiempo real, 
+                        notificaciones y análisis de productividad.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">Socket.io</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i>
+                        <div class="card-links">
+                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Weather Dashboard</h3>
+                    <h4 class="card-subtitle">Product Description:</h4>
+                    <p class="card-description">
+                        Dashboard meteorológico con visualizaciones interactivas, pronósticos detallados, 
+                        geolocalización y alertas personalizadas.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Chart.js</span>
+                        <span class="tech-tag">OpenWeather API</span>
+                        <span class="tech-tag">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i>
+                        <div class="card-links">
+                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Blog Platform</h3>
+                    <h4 class="card-subtitle">Product Description:</h4>
+                    <p class="card-description">
+                        Plataforma de blog con editor de texto enriquecido, sistema de comentarios, 
+                        categorización y optimización SEO.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">Prisma</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Vercel</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i>
+                        <div class="card-links">
+                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Chat Application</h3>
+                    <h4 class="card-subtitle">Product Description:</h4>
+                    <p class="card-description">
+                        Aplicación de chat en tiempo real con mensajes privados, grupos, 
+                        notificaciones push y historial de conversaciones.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Socket.io</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">JWT</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i>
+                        <div class="card-links">
+                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">API Gateway</h3>
+                    <h4 class="card-subtitle">Product Description:</h4>
+                    <p class="card-description">
+                        Gateway de API con rate limiting, autenticación, logging, 
+                        documentación automática y monitoreo de rendimiento.
+                    </p>
+                    <div class="card-tech">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Swagger</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">&lt;Contact&gt;</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:edwinmejia4556@gmail.com">edwinmejia4556@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/50257223341">+502 5722-3341</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <a href="https://github.com/3dwintny" target="_blank">GitHub</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/edwin-t-mejía-910aa217b/" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-btn" onclick="scrollToSection('about')">About</button>
+        <button class="nav-btn" onclick="scrollToSection('skills')">Skills</button>
+        <button class="nav-btn" onclick="scrollToSection('portfolio')">Portfolio</button>
+        <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" onclick="scrollToTop()" title="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">EM</div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html> 
