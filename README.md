@@ -2,7 +2,7 @@
 
 Portafolio en HTML, CSS y JavaScript vanilla, sin frameworks ni build. Estética retro de pixeles con arte generativo: **cada visita construye un mundo distinto**.
 
-Sitio: https://3dwintny.github.io/edwin-portfolio/
+Sitio: https://www.tonydevgt.com/
 
 ## Qué se genera en cada visita
 
