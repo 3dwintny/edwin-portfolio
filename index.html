@@ -3,447 +3,515 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edwin Mejía - FullStack Developer</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Edwin Mejía · Desarrollador Backend</title>
+    <meta name="description" content="Edwin Mejía, desarrollador backend en Quetzaltenango, Guatemala. APIs REST con Django REST Framework, FastAPI y Node.js, servicios serverless en Azure y sistemas financieros con IA.">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#14110f">
+    <meta property="og:title" content="Edwin Mejía · Desarrollador Backend">
+    <meta property="og:description" content="Portafolio de Edwin Mejía. Más de 4 años construyendo APIs, bases de datos y sistemas financieros en producción.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://3dwintny.github.io/edwin-portfolio/assets/images/profile.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%2314110f'/%3E%3Cpath fill='%23ffb347' d='M1 1h3v1H2v1h2v1H2v1h2v1H1zM5 1h2v5H6V3H5z'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css?v=20261209f">
+
+    <script>
+        // Aplica el tema guardado antes del primer pintado (sin parpadeo)
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <script src="scripts/pixel-engine.js?v=20261209f" defer></script>
+    <script src="scripts/main.js?v=20261209f" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">&lt;EM&gt;</span>
-            </div>
+    <a class="skip-link" href="#about">Saltar al contenido</a>
+
+    <!-- Navegación -->
+    <header class="navbar">
+        <nav class="nav-container" aria-label="Principal">
+            <a href="#hero" class="nav-logo" aria-label="Inicio">EM<span class="blink">_</span></a>
             <ul class="nav-menu">
-                <li><a href="#about" class="nav-link">&lt;About&gt;</a></li>
-                <li><a href="#skills" class="nav-link">&lt;Skills&gt;</a></li>
-                <li><a href="#portfolio" class="nav-link">&lt;Portfolio&gt;</a></li>
-                <li><a href="#contact" class="nav-link">&lt;Contact&gt;</a></li>
+                <li><a href="#about" class="nav-link">Sobre mí</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experiencia</a></li>
+                <li><a href="#portfolio" class="nav-link">Proyectos</a></li>
+                <li><a href="#contact" class="nav-link">Contacto</a></li>
             </ul>
-        </div>
-    </nav>
+            <button class="icon-btn theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+                <span class="theme-icon" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Hi, I'm Edwin Mejía</h1>
-                <h2 class="hero-subtitle">FullStack Developer</h2>
-                <div class="hero-buttons">
-                    <button class="btn btn-primary" onclick="scrollToContact()">Contact me</button>
-                    <button class="btn btn-secondary" onclick="downloadCV()">Download CV</button>
-                </div>
-            </div>
-            <div class="hero-illustration">
-                <div class="character">
-                    <div class="character-avatar">
-                        <div class="avatar-circle">
-                            <img src="assets/images/profile.jpg" alt="Edwin Mejía" class="profile-image">
-                        </div>
-                        <div class="floating-elements">
-                            <div class="floating-element" style="--delay: 0s">
-                                <i class="fab fa-react"></i>
-                            </div>
-                            <div class="floating-element" style="--delay: 1s">
-                                <i class="fab fa-node-js"></i>
-                            </div>
-                            <div class="floating-element" style="--delay: 2s">
-                                <i class="fab fa-js-square"></i>
-                            </div>
-                            <div class="floating-element" style="--delay: 3s">
-                                <i class="fab fa-git-alt"></i>
-                            </div>
+    <main>
+        <!-- Hero: paisaje generativo que se reconstruye en cada visita -->
+        <section id="hero" class="hero">
+            <canvas class="hero-canvas" id="landscape" aria-hidden="true"></canvas>
+            <div class="hero-shade" aria-hidden="true"></div>
+
+            <div class="hero-container">
+                <div class="window hero-terminal">
+                    <div class="window-bar">
+                        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="window-title">~/edwin — zsh</span>
+                    </div>
+                    <div class="window-body">
+                        <p class="boot" id="boot" aria-hidden="true"></p>
+                        <p class="hero-kicker">&gt; hola, soy</p>
+                        <h1 class="hero-title" data-scramble>Edwin Mejía</h1>
+                        <p class="hero-subtitle">Desarrollador Backend <span class="sep">//</span> Quetzaltenango, GT</p>
+                        <p class="hero-typed">
+                            <span class="typed-prompt" aria-hidden="true">$</span> construyo
+                            <span class="sr-only">APIs REST, sistemas financieros, contabilidad con IA, servicios serverless y bases de datos sólidas.</span><span class="typed" id="typed" aria-hidden="true" data-words="APIs REST|sistemas financieros|contabilidad con IA|servicios serverless|bases de datos sólidas">APIs REST</span><span class="caret" aria-hidden="true"></span>
+                        </p>
+                        <p class="hero-lead">
+                            Diseño APIs REST con Django REST Framework, FastAPI y Node.js/Express, desarrollo
+                            servicios serverless con Azure Functions y modelo bases de datos relacionales
+                            (PostgreSQL, MySQL, SQL Server).
+                        </p>
+                        <ul class="hero-stats">
+                            <li><b>4+</b><span>años en producción</span></li>
+                            <li><b>λ</b><span>serverless · Azure</span></li>
+                            <li><b>IA</b><span>contabilidad automatizada</span></li>
+                        </ul>
+                        <div class="hero-buttons">
+                            <a class="btn btn-primary" href="#contact">Contáctame</a>
+                            <a class="btn btn-secondary" href="assets/documents/Edwin_Mejia_CV.pdf" download="Edwin_Mejia_CV.pdf">
+                                <i class="fas fa-download" aria-hidden="true"></i> Descargar CV
+                            </a>
+                            <ul class="social-icons" aria-label="Redes">
+                                <li><a href="mailto:edwinmejia4556@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+                                <li><a href="https://github.com/3dwintny" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></li>
+                                <li><a href="https://www.linkedin.com/in/edwin-t-mej%C3%ADa-910aa217b/" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a></li>
+                                <li><a href="https://wa.me/50257223341" class="social-icon" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
-                <div class="social-icons">
-                    <a href="mailto:edwinmejia4556@gmail.com" class="social-icon" title="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://github.com/3dwintny" class="social-icon" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="#" class="social-icon" title="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://wa.me/50257223341" class="social-icon" title="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
+
+                <figure class="window hero-portrait">
+                    <div class="window-bar">
+                        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="window-title" id="portrait-title">retrato.png</span>
+                    </div>
+                    <div class="portrait-frame" tabindex="0" aria-label="Retrato de Edwin Mejía en pixel art. Pasa el cursor para ver la foto original.">
+                        <img src="assets/images/profile.webp" alt="Edwin Mejía" class="portrait-photo" width="640" height="652" id="portrait-src">
+                        <canvas class="portrait-canvas" id="portrait" aria-hidden="true"></canvas>
+                    </div>
+                    <figcaption class="portrait-caption">
+                        <span id="portrait-algo">dither: —</span>
+                        <button class="mini-btn" type="button" id="redither">re-dither</button>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="world-fx" aria-hidden="true">
+                <canvas class="wipe" id="wipe"></canvas>
+                <div class="title-card" id="title-card">
+                    <p class="tc-kicker">mundo</p>
+                    <p class="tc-num" id="tc-num">01</p>
+                    <p class="tc-meta" id="tc-meta"></p>
+                    <p class="tc-rarity" id="tc-rarity"></p>
+                    <p class="tc-ready">¡listo!</p>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">&lt;About&gt;</h2>
-            <div class="about-content">
-                <p class="about-text">
-                    Soy un desarrollador FullStack apasionado por crear soluciones digitales innovadoras y eficientes. 
-                    Con experiencia en el desarrollo de aplicaciones web modernas, me especializo en tecnologías tanto 
-                    del frontend como del backend. Mi enfoque se centra en escribir código limpio, escalable y mantenible, 
-                    siempre buscando las mejores prácticas y las tecnologías más actuales para entregar productos de alta calidad.
-                </p>
+            <div class="seed-bar">
+                <span class="seed-label">mundo</span>
+                <button class="seed-value" type="button" id="seed-copy" title="Copiar enlace a este mundo">#------</button>
+                <span class="seed-meta" id="seed-meta" aria-live="polite"></span>
+                <span class="rarity" id="rarity" hidden></span>
+                <span class="hud-count" title="Mundos que has explorado"><span class="coin" aria-hidden="true"></span>×<span id="world-count">01</span></span>
+                <button class="hud-sound" type="button" id="sound-toggle" aria-pressed="true" aria-label="Sonido activado" title="Sonido">♪</button>
+                <button class="regen-btn" type="button" id="regen" aria-keyshortcuts="r">
+                    <span class="regen-arrow" aria-hidden="true">▶</span>
+                    <span class="regen-text">nuevo mundo</span>
+                    <kbd aria-hidden="true">R</kbd>
+                </button>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills & Experience Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">&lt;Skills & Experience&gt;</h2>
-            <p class="skills-intro">
-                Mi experiencia abarca el desarrollo completo de aplicaciones web, desde la interfaz de usuario hasta 
-                la infraestructura del servidor, pasando por la gestión de bases de datos y el despliegue de aplicaciones.
-            </p>
+        <canvas class="ca-strip" data-ca aria-hidden="true"></canvas>
 
-            <!-- Tech Stack Skills -->
-            <div class="skills-category">
-                <h3 class="skills-subtitle">&lt;Tech stack skills&gt;</h3>
+        <!-- Sobre mí -->
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section-title" data-scramble><span class="idx">01</span> Sobre mí</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            Llevo más de 4 años construyendo y manteniendo sistemas que se usan todos los días en
+                            producción. Mi trabajo está en el backend: el diseño de las APIs, el modelo de datos y
+                            los servicios en la nube que lo sostienen.
+                        </p>
+                        <p>
+                            He construido plataformas de contabilidad automatizada con IA, sistemas de presupuestos y
+                            módulos financieros, desde el análisis del negocio hasta el soporte en producción. Me
+                            apoyo en herramientas que aceleran el desarrollo, como Claude Code, Cursor y Codex,
+                            sin perder de vista la calidad.
+                        </p>
+                    </div>
+                    <dl class="stat-card">
+                        <div><dt>ubicación</dt><dd>Olintepeque, Quetzaltenango</dd></div>
+                        <div><dt>rol actual</dt><dd>Desarrollador de software · CianCoders</dd></div>
+                        <div><dt>formación</dt><dd>Ing. en Ciencias y Sistemas</dd></div>
+                        <div><dt>stack fuerte</dt><dd>Python · Django REST · FastAPI · Node.js</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section skills">
+            <div class="container">
+                <h2 class="section-title" data-scramble><span class="idx">02</span> Skills</h2>
+                <p class="section-intro">Inventario de herramientas. Primero, el equipo con el que trabajo a diario en backend.</p>
+
+                <ul class="inventory" aria-label="Stack principal de backend">
+                    <li class="slot"><i class="fab fa-python" aria-hidden="true"></i><span class="slot-name">Django REST Framework</span><span class="slot-use">APIs REST</span></li>
+                    <li class="slot"><i class="fas fa-bolt" aria-hidden="true"></i><span class="slot-name">FastAPI</span><span class="slot-use">APIs REST</span></li>
+                    <li class="slot"><i class="fab fa-node-js" aria-hidden="true"></i><span class="slot-name">Node.js / Express</span><span class="slot-use">APIs REST</span></li>
+                    <li class="slot slot--rare"><i class="fas fa-cloud" aria-hidden="true"></i><span class="slot-name">Azure Functions</span><span class="slot-use">serverless</span></li>
+                    <li class="slot"><i class="fas fa-database" aria-hidden="true"></i><span class="slot-name">PostgreSQL</span><span class="slot-use">base de datos</span></li>
+                    <li class="slot"><i class="fas fa-database" aria-hidden="true"></i><span class="slot-name">MySQL</span><span class="slot-use">base de datos</span></li>
+                    <li class="slot"><i class="fab fa-microsoft" aria-hidden="true"></i><span class="slot-name">SQL Server</span><span class="slot-use">base de datos</span></li>
+                    <li class="slot slot--rare"><i class="fas fa-robot" aria-hidden="true"></i><span class="slot-name">IA aplicada</span><span class="slot-use">contabilidad automatizada</span></li>
+                </ul>
+
+                <p class="skills-sub">Experiencia por herramienta <span>· cada bloque es un año</span></p>
+
                 <div class="skills-grid">
-                    <!-- Backend Skills -->
-                    <div class="skill-category">
-                        <h4 class="category-title">Backend</h4>
-                        <div class="skill-items">
-                            <div class="skill-item" data-tech="Python">
-                                <i class="fab fa-python"></i>
-                                <span>Python</span>
-                            </div>
-                            <div class="skill-item" data-tech="DjangoRestFramework">
-                                <i class="fab fa-python"></i>
-                                <span>Django Rest Framework</span>
-                            </div>
-                            <div class="skill-item" data-tech="Node.js">
-                                <i class="fab fa-node-js"></i>
-                                <span>Node.js</span>
-                            </div>
-                            <div class="skill-item" data-tech="Express.js">
-                                <i class="fas fa-server"></i>
-                                <span>Express.js</span>
-                            </div>
-                            <div class="skill-item" data-tech="PHP">
-                                <i class="fab fa-php"></i>
-                                <span>PHP</span>
-                            </div>
-                            <div class="skill-item" data-tech="Laravel">
-                                <i class="fas fa-fire"></i>
-                                <span>Laravel</span>
-                            </div>
-                            <div class="skill-item" data-tech="MongoDB">
-                                <i class="fas fa-leaf"></i>
-                                <span>MongoDB</span>
-                            </div>
-                            <div class="skill-item" data-tech="SQL">
-                                <i class="fas fa-database"></i>
-                                <span>SQL</span>
-                            </div>
-                        </div>
+                    <div class="skill-group">
+                        <h3 class="group-title">Lenguajes</h3>
+                        <ul class="xp-list">
+                            <li class="xp" style="--lv:5"><span class="xp-name">Python</span><span class="xp-bar"></span><span class="xp-n">5 años</span></li>
+                            <li class="xp" style="--lv:4"><span class="xp-name">JavaScript</span><span class="xp-bar"></span><span class="xp-n">4 años</span></li>
+                            <li class="xp" style="--lv:3"><span class="xp-name">SQL</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:3"><span class="xp-name">PHP</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">TypeScript</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">Java</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                        </ul>
                     </div>
 
-                    <!-- Frontend Skills -->
-                    <div class="skill-category">
-                        <h4 class="category-title">Frontend</h4>
-                        <div class="skill-items">
-                            <div class="skill-item" data-tech="React">
-                                <i class="fab fa-react"></i>
-                                <span>React</span>
-                            </div>
-                            <div class="skill-item" data-tech="Next.js">
-                                <i class="fab fa-js"></i>
-                                <span>Next.js</span>
-                            </div>
-                            <div class="skill-item" data-tech="JavaScript">
-                                <i class="fab fa-js-square"></i>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="skill-item" data-tech="HTML5">
-                                <i class="fab fa-html5"></i>
-                                <span>HTML5</span>
-                            </div>
-                            <div class="skill-item" data-tech="CSS3">
-                                <i class="fab fa-css3-alt"></i>
-                                <span>CSS3</span>
-                            </div>
-                            <div class="skill-item" data-tech="Sass">
-                                <i class="fab fa-sass"></i>
-                                <span>Sass</span>
-                            </div>
-                            <div class="skill-item" data-tech="Bootstrap">
-                                <i class="fab fa-bootstrap"></i>
-                                <span>Bootstrap</span>
-                            </div>
-                            <div class="skill-item" data-tech="Tailwind">
-                                <i class="fas fa-wind"></i>
-                                <span>Tailwind CSS</span>
-                            </div>
-                        </div>
+                    <div class="skill-group">
+                        <h3 class="group-title">Backend</h3>
+                        <ul class="xp-list">
+                            <li class="xp" style="--lv:2"><span class="xp-name">Django REST</span><span class="xp-bar"></span><span class="xp-n">2 años</span></li>
+                            <li class="xp" style="--lv:2"><span class="xp-name">Node.js</span><span class="xp-bar"></span><span class="xp-n">2 años</span></li>
+                            <li class="xp" style="--lv:3"><span class="xp-name">Laravel</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                        </ul>
                     </div>
 
-                    <!-- DevOps Skills -->
-                    <div class="skill-category">
-                        <h4 class="category-title">DevOps & Tools</h4>
-                        <div class="skill-items">
-                            <div class="skill-item" data-tech="Git">
-                                <i class="fab fa-git-alt"></i>
-                                <span>Git</span>
-                            </div>
-                            <div class="skill-item" data-tech="GitHub">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </div>
-                            <div class="skill-item" data-tech="Docker">
-                                <i class="fab fa-docker"></i>
-                                <span>Docker</span>
-                            </div>
-                            <div class="skill-item" data-tech="AWS">
-                                <i class="fab fa-aws"></i>
-                                <span>AWS</span>
-                            </div>
-                        </div>
+                    <div class="skill-group">
+                        <h3 class="group-title">Frontend</h3>
+                        <ul class="xp-list">
+                            <li class="xp" style="--lv:3"><span class="xp-name">React</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:3"><span class="xp-name">Bootstrap</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">Next.js</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">Angular</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">Tailwind</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3 class="group-title">Datos e infraestructura</h3>
+                        <ul class="xp-list">
+                            <li class="xp" style="--lv:3"><span class="xp-name">MySQL</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:2"><span class="xp-name">SQL Server</span><span class="xp-bar"></span><span class="xp-n">2 años</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">MongoDB</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                            <li class="xp" style="--lv:3"><span class="xp-name">Git / GitHub</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:3"><span class="xp-name">Linux</span><span class="xp-bar"></span><span class="xp-n">3 años</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">Docker</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                            <li class="xp" style="--lv:1"><span class="xp-name">AWS</span><span class="xp-bar"></span><span class="xp-n">1 año</span></li>
+                        </ul>
                     </div>
                 </div>
-            </div>
 
-            <!-- Experience Timeline -->
-            <div class="experience-section">
-                <h3 class="skills-subtitle">&lt;Experience&gt;</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-year">2023</div>
-                        <div class="timeline-content">
-                            <h4>FullStack Developer</h4>
-                            <p>Desarrollo de aplicaciones web completas utilizando React, Node.js y bases de datos NoSQL</p>
+                <p class="also">
+                    <span class="also-label">también en proyectos:</span>
+                    <span class="tag">.NET (Blazor)</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Redux</span><span class="tag">Express</span><span class="tag">Power BI</span>
+                </p>
+                <p class="also also--ai">
+                    <span class="also-label">IA para acelerar el desarrollo:</span>
+                    <span class="tag">Claude Code</span><span class="tag">Cursor</span><span class="tag">Codex</span><span class="tag">entre otras</span>
+                </p>
+
+                <h3 class="soft-title"><span aria-hidden="true">▸</span> Habilidades blandas</h3>
+                <p class="soft-intro">Perks desbloqueados: lo que aporto al equipo además del código.</p>
+                <ul class="perks">
+                    <li class="perk" style="--perk: var(--accent)">
+                        <span class="perk-icon" aria-hidden="true"><i class="fas fa-comments"></i></span>
+                        <div class="perk-body">
+                            <h4 class="perk-name">Comunicación</h4>
+                            <p>Traduzco lo técnico a un lenguaje claro. En soporte escucho al usuario, entiendo qué necesita de verdad y le explico la solución sin tecnicismos. Con el equipo, dejo claro qué hice, qué falta y qué me bloquea.</p>
                         </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2022</div>
-                        <div class="timeline-content">
-                            <h4>Backend Developer</h4>
-                            <p>Desarrollo de APIs RESTful con Express.js y MongoDB, implementación de autenticación JWT</p>
+                    </li>
+                    <li class="perk" style="--perk: var(--accent-3)">
+                        <span class="perk-icon" aria-hidden="true"><i class="fas fa-flag"></i></span>
+                        <div class="perk-body">
+                            <h4 class="perk-name">Liderazgo</h4>
+                            <p>Tomo la iniciativa: propongo mejoras, organizo el trabajo en tareas claras y acompaño a compañeros cuando se traban. He llevado proyectos completos, desde el levantamiento de requisitos hasta la entrega.</p>
                         </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2021</div>
-                        <div class="timeline-content">
-                            <h4>Frontend Developer</h4>
-                            <p>Creación de interfaces de usuario responsivas con React, HTML5, CSS3 y JavaScript</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <canvas class="ca-strip" data-ca aria-hidden="true"></canvas>
+
+        <!-- Experiencia -->
+        <section id="experience" class="section experience">
+            <div class="container">
+                <h2 class="section-title" data-scramble><span class="idx">03</span> Experiencia</h2>
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <div class="timeline-when">05/2024 — hoy</div>
+                        <div class="timeline-card">
+                            <h3>Desarrollador de software <span class="at">@ CianCoders S.A.</span></h3>
+                            <ul>
+                                <li>Backend de un sistema contable automatizado con IA.</li>
+                                <li>Sistema de presupuestos para una empresa agroexportadora con Django REST Framework, MySQL y React.</li>
+                                <li>Mejoras a proyectos internos y reportes en Power BI.</li>
+                                <li>Soporte técnico a sistemas en producción.</li>
+                            </ul>
                         </div>
-                    </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-when">07/2022 — 11/2022</div>
+                        <div class="timeline-card">
+                            <h3>Desarrollador Fullstack <span class="at">· sistema financiero para una agroexportadora</span></h3>
+                            <ul>
+                                <li>Desarrollé los primeros módulos de presupuesto: compras, gastos y costos de producción y exportación.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-when">03/2022 — 12/2022</div>
+                        <div class="timeline-card">
+                            <h3>Desarrollador Fullstack <span class="at">@ Asociación de Boliche Quetzaltenango</span></h3>
+                            <ul>
+                                <li>Plataforma de gestión de estudiantes, profesores y psicóloga con .NET (Blazor) y MySQL.</li>
+                                <li>Módulos de usuarios y roles, control de asistencia, citas, notificaciones y reportes.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="timeline-item timeline-item--edu">
+                        <div class="timeline-when">2020 — 2025</div>
+                        <div class="timeline-card">
+                            <h3>Ingeniería en Ciencias y Sistemas <span class="at">@ Universidad Mesoamericana</span></h3>
+                            <ul>
+                                <li>Cierre de pensum. Actualmente en proceso de graduación.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Proyectos -->
+        <section id="portfolio" class="section portfolio">
+            <div class="container">
+                <h2 class="section-title" data-scramble><span class="idx">04</span> Proyectos</h2>
+                <p class="section-intro">Sistemas que he construido en el trabajo y por mi cuenta. Los sprites de cada tarjeta nacen al azar en cada visita.</p>
+
+                <div class="portfolio-grid">
+                    <article class="card card--featured" data-sprite="contable-ia">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <span class="badge">privado</span>
+                        </div>
+                        <h3 class="card-title">Sistema contable automatizado con IA</h3>
+                        <p class="card-role">Backend · CianCoders</p>
+                        <p class="card-desc">Plataforma que automatiza procesos contables con inteligencia artificial. Me encargo del backend: la lógica, los datos y los servicios que la mantienen funcionando en producción.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Desarrollo y mantenimiento del backend del sistema contable.</li>
+                                <li>APIs y procesos que alimentan la automatización con IA.</li>
+                                <li>Soporte a la plataforma en producción.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>Python</li><li>Azure</li><li>IA</li></ul>
+                    </article>
+
+                    <article class="card" data-sprite="presupuestos">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <span class="badge">privado</span>
+                        </div>
+                        <h3 class="card-title">Sistema financiero para una agroexportadora</h3>
+                        <p class="card-role">Fullstack · CianCoders</p>
+                        <p class="card-desc">Sistema a la medida para una empresa agroexportadora con fincas, plantas de producción y operaciones de exportación. Centraliza los presupuestos de compras, gastos y costos de producción y exportación.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Módulos de presupuesto para compras, gastos y costos de producción y exportación.</li>
+                                <li>Áreas cubiertas: usuarios, ventas, compras, finca, plantas, inversiones, logística y exportación.</li>
+                                <li>Reportería de costos y resultados.</li>
+                                <li>API REST en Django REST Framework sobre MySQL y frontend en React con Redux.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>Django REST</li><li>MySQL</li><li>React</li><li>Redux</li></ul>
+                    </article>
+
+                    <article class="card" data-sprite="vet">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <span class="badge">privado</span>
+                        </div>
+                        <h3 class="card-title">Historial clínico veterinario</h3>
+                        <p class="card-role">Frontend</p>
+                        <p class="card-desc">Aplicación para clínicas veterinarias que reúne en un solo lugar a las mascotas, sus dueños y los veterinarios que las atienden, para tener el historial clínico completo a mano en cada consulta.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Registro de mascotas y de sus dueños, y gestión de usuarios veterinarios.</li>
+                                <li>Control de vacunas, alergias e historial clínico por mascota.</li>
+                                <li>Reportes de la información registrada.</li>
+                                <li>Interfaz en React con Redux, consumiendo una API en Express; entorno en Docker.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>React</li><li>Redux</li><li>Express</li><li>Docker</li></ul>
+                    </article>
+
+                    <article class="card" data-sprite="boliche">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <span class="badge">privado</span>
+                        </div>
+                        <h3 class="card-title">Plataforma de gestión de estudiantes</h3>
+                        <p class="card-role">Fullstack · Asociación de Boliche Quetzaltenango</p>
+                        <p class="card-desc">Plataforma para la Asociación de Boliche de Quetzaltenango que conecta a estudiantes, profesores y la psicóloga del programa, para dar seguimiento a la asistencia y al progreso de cada estudiante.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Módulo de usuarios y roles para estudiantes, profesores y psicología.</li>
+                                <li>Control de asistencias y de los parámetros de mejora de cada estudiante.</li>
+                                <li>Agenda de citas con psicología y notificaciones de tareas.</li>
+                                <li>Reportes de asistencia y avance.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>.NET</li><li>Blazor</li><li>MySQL</li></ul>
+                    </article>
+
+                    <article class="card" data-sprite="g-shop">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <span class="badge">personal</span>
+                        </div>
+                        <h3 class="card-title">G-Shop</h3>
+                        <p class="card-role">Proyecto personal · en desarrollo</p>
+                        <p class="card-desc">Tienda en línea con punto de venta. Por ahora es la base del proyecto: la estructura en Next.js, el estado global y la conexión con la API.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Next.js 14 con App Router y TypeScript.</li>
+                                <li>Estado global con Redux Toolkit y llamadas a la API con RTK Query.</li>
+                                <li>Estilos con Tailwind CSS.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>Next.js</li><li>TypeScript</li><li>Redux Toolkit</li><li>Tailwind</li></ul>
+                    </article>
+
+                    <article class="card" data-sprite="cle-ser">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <div class="card-links">
+                                <a href="https://elizabethscleanservices.com/" target="_blank" rel="noopener" aria-label="Ver el sitio de Elizabeths Cleaning Service"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Elizabeths Cleaning Service</h3>
+                        <p class="card-role">Sitio web para cliente</p>
+                        <p class="card-desc">Sitio de varias páginas para una empresa de limpieza. Presenta sus servicios y precios, con formulario de contacto y botón de WhatsApp.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Páginas de inicio, nosotros, servicios, precios y contacto.</li>
+                                <li>Formulario con validación que envía los mensajes al correo de la empresa, y botón flotante de WhatsApp.</li>
+                                <li>SEO: metadatos, datos estructurados JSON-LD, sitemap y robots.txt.</li>
+                                <li>Diseño responsive y accesible; contenido editable desde archivos JSON y Markdown.</li>
+                                <li>Next.js 15, React 19, TypeScript y Tailwind CSS.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li></ul>
+                    </article>
+
+                    <article class="card" data-sprite="belleza">
+                        <div class="card-head">
+                            <canvas class="sprite" aria-hidden="true"></canvas>
+                            <div class="card-links">
+                                <a href="https://belleza-mauve.vercel.app/" target="_blank" rel="noopener" aria-label="Ver la página de Beleza"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Beleza</h3>
+                        <p class="card-role">Página de enlaces para cliente</p>
+                        <p class="card-desc">Página tipo «link in bio» para Beleza, una marca de maquillaje y skincare de Olintepeque, Quetzaltenango. Reúne en una sola pantalla todos los canales de la marca.</p>
+                        <details class="card-more">
+                            <summary>detalles</summary>
+                            <ul>
+                                <li>Enlaces a TikTok, Instagram, Facebook, WhatsApp y correo.</li>
+                                <li>HTML y CSS puros: carga instantánea y sin dependencias.</li>
+                                <li>Diseño pensado primero para celular.</li>
+                            </ul>
+                        </details>
+                        <ul class="card-tech"><li>HTML</li><li>CSS</li></ul>
+                    </article>
                 </div>
             </div>
+        </section>
+
+        <canvas class="ca-strip" data-ca aria-hidden="true"></canvas>
+
+        <!-- Contacto -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h2 class="section-title" data-scramble><span class="idx">05</span> Contacto</h2>
+                <p class="section-intro">¿Tienes un proyecto o una vacante? Escríbeme.</p>
+                <div class="contact-grid">
+                    <a class="contact-item" href="mailto:edwinmejia4556@gmail.com">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <span><span class="contact-k">email</span>edwinmejia4556@gmail.com</span>
+                    </a>
+                    <a class="contact-item" href="https://wa.me/50257223341" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span><span class="contact-k">whatsapp</span>+502 5722-3341</span>
+                    </a>
+                    <a class="contact-item" href="https://github.com/3dwintny" target="_blank" rel="noopener">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <span><span class="contact-k">github</span>3dwintny</span>
+                    </a>
+                    <a class="contact-item" href="https://www.linkedin.com/in/edwin-t-mej%C3%ADa-910aa217b/" target="_blank" rel="noopener">
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                        <span><span class="contact-k">linkedin</span>Edwin T. Mejía</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: Juego de la vida de Conway -->
+    <footer class="footer">
+        <div class="window life-window">
+            <div class="window-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window-title">vida.exe — haz clic para sembrar células</span>
+                <span class="life-gen" id="life-gen">gen 0</span>
+            </div>
+            <canvas class="life-canvas" id="life" aria-label="Juego de la vida de Conway. Haz clic para agregar células." role="img"></canvas>
         </div>
-    </section>
+        <p class="footer-text">© <span id="year">2026</span> Edwin Mejía · hecho a mano con HTML, CSS y JS, sin frameworks</p>
+    </footer>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h2 class="section-title">&lt;Portfolio&gt;</h2>
-            <p class="portfolio-intro">
-                Una selección de mis proyectos más destacados, mostrando mi experiencia en diferentes tecnologías 
-                y mi capacidad para crear soluciones completas y funcionales.
-            </p>
-            <div class="portfolio-grid">
-                <div class="portfolio-card">
-                    <div class="card-header">
-                        <i class="fas fa-folder"></i>
-                        <div class="card-links">
-                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="card-title">E-Commerce Platform</h3>
-                    <h4 class="card-subtitle">Product Description:</h4>
-                    <p class="card-description">
-                        Plataforma de comercio electrónico completa con carrito de compras, sistema de pagos, 
-                        panel de administración y gestión de inventario en tiempo real.
-                    </p>
-                    <div class="card-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">Stripe</span>
-                    </div>
-                </div>
-
-                <div class="portfolio-card">
-                    <div class="card-header">
-                        <i class="fas fa-folder"></i>
-                        <div class="card-links">
-                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="card-title">Task Management App</h3>
-                    <h4 class="card-subtitle">Product Description:</h4>
-                    <p class="card-description">
-                        Aplicación de gestión de tareas con autenticación de usuarios, colaboración en tiempo real, 
-                        notificaciones y análisis de productividad.
-                    </p>
-                    <div class="card-tech">
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">Express.js</span>
-                        <span class="tech-tag">Socket.io</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                    </div>
-                </div>
-
-                <div class="portfolio-card">
-                    <div class="card-header">
-                        <i class="fas fa-folder"></i>
-                        <div class="card-links">
-                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="card-title">Weather Dashboard</h3>
-                    <h4 class="card-subtitle">Product Description:</h4>
-                    <p class="card-description">
-                        Dashboard meteorológico con visualizaciones interactivas, pronósticos detallados, 
-                        geolocalización y alertas personalizadas.
-                    </p>
-                    <div class="card-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Chart.js</span>
-                        <span class="tech-tag">OpenWeather API</span>
-                        <span class="tech-tag">Tailwind CSS</span>
-                    </div>
-                </div>
-
-                <div class="portfolio-card">
-                    <div class="card-header">
-                        <i class="fas fa-folder"></i>
-                        <div class="card-links">
-                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="card-title">Blog Platform</h3>
-                    <h4 class="card-subtitle">Product Description:</h4>
-                    <p class="card-description">
-                        Plataforma de blog con editor de texto enriquecido, sistema de comentarios, 
-                        categorización y optimización SEO.
-                    </p>
-                    <div class="card-tech">
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">Prisma</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">Vercel</span>
-                    </div>
-                </div>
-
-                <div class="portfolio-card">
-                    <div class="card-header">
-                        <i class="fas fa-folder"></i>
-                        <div class="card-links">
-                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="card-title">Chat Application</h3>
-                    <h4 class="card-subtitle">Product Description:</h4>
-                    <p class="card-description">
-                        Aplicación de chat en tiempo real con mensajes privados, grupos, 
-                        notificaciones push y historial de conversaciones.
-                    </p>
-                    <div class="card-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Socket.io</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">JWT</span>
-                    </div>
-                </div>
-
-                <div class="portfolio-card">
-                    <div class="card-header">
-                        <i class="fas fa-folder"></i>
-                        <div class="card-links">
-                            <a href="#" class="card-link"><i class="fab fa-github"></i></a>
-                            <a href="#" class="card-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="card-title">API Gateway</h3>
-                    <h4 class="card-subtitle">Product Description:</h4>
-                    <p class="card-description">
-                        Gateway de API con rate limiting, autenticación, logging, 
-                        documentación automática y monitoreo de rendimiento.
-                    </p>
-                    <div class="card-tech">
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">Redis</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">Swagger</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">&lt;Contact&gt;</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:edwinmejia4556@gmail.com">edwinmejia4556@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-whatsapp"></i>
-                        <a href="https://wa.me/50257223341">+502 5722-3341</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <a href="https://github.com/3dwintny" target="_blank">GitHub</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <a href="https://www.linkedin.com/in/edwin-t-mejía-910aa217b/" target="_blank">LinkedIn</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bottom Navigation -->
-    <div class="bottom-nav">
-        <button class="nav-btn" onclick="scrollToSection('about')">About</button>
-        <button class="nav-btn" onclick="scrollToSection('skills')">Skills</button>
-        <button class="nav-btn" onclick="scrollToSection('portfolio')">Portfolio</button>
-        <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
-    </div>
-
-    <!-- Scroll to Top Button -->
-    <button class="scroll-top" onclick="scrollToTop()" title="Volver arriba">
-        <i class="fas fa-arrow-up"></i>
+    <button class="scroll-top" type="button" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <!-- Loading Screen -->
-    <div class="loading-screen">
-        <div class="loader">
-            <div class="loader-circle"></div>
-            <div class="loader-text">EM</div>
-        </div>
-    </div>
-
-    <!-- Particles Background -->
-    <div class="particles-container">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-    </div>
-
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-
-    <script src="scripts/main.js"></script>
+    <div class="toast" role="status" aria-live="polite"></div>
 </body>
-</html> 
+</html>

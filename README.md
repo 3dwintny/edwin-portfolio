@@ -1,151 +1,44 @@
-# Portafolio de Edwin Mejía - FullStack Developer
+# Portafolio de Edwin Mejía · Desarrollador Backend
 
-Un portafolio profesional y moderno desarrollado con HTML, CSS y JavaScript vanilla, siguiendo un diseño minimalista y elegante.
+Portafolio en HTML, CSS y JavaScript vanilla, sin frameworks ni build. Estética retro de pixeles con arte generativo: **cada visita construye un mundo distinto**.
 
-## 🚀 Características
+Sitio: https://3dwintny.github.io/edwin-portfolio/
 
-- **Diseño Responsive**: Optimizado para todos los dispositivos
-- **Tema Oscuro**: Diseño moderno con tema oscuro profesional
-- **Navegación Suave**: Scroll suave entre secciones
-- **Animaciones**: Efectos de entrada y hover elegantes
-- **Descarga de CV**: Funcionalidad para descargar CV en formato texto
-- **Enlaces de Contacto**: WhatsApp, Email y redes sociales integradas
+## Qué se genera en cada visita
 
-## 📁 Estructura del Proyecto
+Todo sale de una semilla de 6 dígitos hex (se ve abajo del hero). Misma semilla = mismo mundo.
+
+- **Paisaje del hero**: paleta (atardecer, fósforo, pastel, desierto, musgo, océano, neón, sepia) × terreno (montañas, ciudad con ventanas que parpadean, mar con reflejo). Cielo con dithering Bayer, estrellas, nubes a la deriva.
+- **Retrato**: la foto se re-dibuja con un algoritmo de dithering al azar (Bayer 4×4/8×8, Floyd–Steinberg, Atkinson), a una resolución y número de tonos al azar, con los colores del paisaje. Al pasar el cursor se ve la foto original.
+- **Sprites de proyectos**: cada tarjeta tiene un “invader” simétrico derivado de la semilla y del nombre del proyecto.
+- **Franjas entre secciones**: autómatas celulares elementales (reglas 30, 90, 110, 150…).
+- **Footer**: Juego de la Vida de Conway; clic para sembrar células.
+
+Controles: **▶ nuevo mundo** (o la tecla **R**) crea una semilla nueva; clic en la semilla copia un enlace (`?seed=xxxxxx`) para compartir ese mundo exacto.
+
+**Modo videojuego** al regenerar: cortina de pixeles, pantalla “MUNDO NN”, monedas que saltan del botón, temblor de pantalla y un jingle 8-bit (Web Audio, se puede silenciar con ♪). Cada mundo tiene rareza según su semilla: común (~70%), **raro** (~24%, con estrellas fugaces) y **legendario** (~6%, con aurora y fanfarria). El contador de mundos explorados se guarda en `localStorage`. Con *reduced motion* el mundo cambia sin animaciones.
+
+Las animaciones se pausan fuera de pantalla o con la pestaña oculta, y con `prefers-reduced-motion` se muestra un solo cuadro estático.
+
+## Estructura
 
 ```
-portfolio/
-├── index.html              # Página principal
-├── styles/
-│   └── main.css           # Estilos principales
-├── scripts/
-│   └── main.js            # Funcionalidades JavaScript
-├── assets/
-│   ├── images/            # Imágenes del proyecto
-│   └── icons/             # Iconos personalizados
-└── README.md              # Este archivo
+index.html
+styles/main.css          # tema oscuro (fósforo ámbar) y claro (papel)
+scripts/pixel-engine.js  # motor generativo: RNG con semilla, paisaje, dithering, sprites, autómatas, vida
+scripts/main.js          # navegación, tema, revelado al scroll, controles de semilla
+assets/images/           # profile.webp (usada) y profile.jpg
+assets/documents/        # CV en PDF
 ```
 
-## 🎨 Secciones del Portafolio
+## Desarrollo local
 
-### 1. **Hero Section**
-- Nombre y título profesional
-- Botones de contacto y descarga de CV
-- Avatar animado
-- Iconos de redes sociales
+```bash
+python3 -m http.server 8000
+```
 
-### 2. **About Section**
-- Descripción profesional
-- Información personal
+Abrir http://localhost:8000. Las rutas son relativas para que funcione bajo `/edwin-portfolio/` en GitHub Pages.
 
-### 3. **Skills & Experience**
-- **Backend**: Node.js, Express.js, PHP, Laravel, MongoDB, SQL
-- **Frontend**: React, Next.js, JavaScript, HTML5, CSS3, Sass, Bootstrap, Tailwind CSS
-- **DevOps & Tools**: Git, GitHub, Docker, AWS
-- Timeline de experiencia profesional
+## Despliegue
 
-### 4. **Portfolio**
-- 6 proyectos destacados
-- Cards interactivas con hover effects
-- Tecnologías utilizadas en cada proyecto
-- Enlaces a GitHub y demo
-
-### 5. **Contact**
-- Email: edwinmejia4556@gmail.com
-- WhatsApp: +502 5722-3341
-- GitHub y LinkedIn
-
-## 🛠️ Tecnologías Utilizadas
-
-- **HTML5**: Estructura semántica
-- **CSS3**: Estilos modernos con Flexbox y Grid
-- **JavaScript**: Funcionalidades interactivas
-- **Font Awesome**: Iconos
-- **Google Fonts**: Tipografías
-
-## 🚀 Cómo Usar
-
-1. **Clona o descarga** el proyecto
-2. **Abre** `index.html` en tu navegador
-3. **Personaliza** el contenido según tus necesidades
-
-## 📝 Personalización
-
-### Cambiar Información Personal
-Edita el archivo `index.html`:
-- Nombre y título en la sección hero
-- Información de contacto
-- Experiencia profesional
-- Proyectos del portafolio
-
-### Modificar Estilos
-Edita el archivo `styles/main.css`:
-- Colores principales
-- Tipografías
-- Espaciados y tamaños
-
-### Agregar Funcionalidades
-Edita el archivo `scripts/main.js`:
-- Nuevas animaciones
-- Funcionalidades adicionales
-- Integración con APIs
-
-## 🎯 Funcionalidades Principales
-
-### Navegación
-- Navegación fija en la parte superior
-- Navegación flotante en la parte inferior
-- Scroll suave entre secciones
-
-### Animaciones
-- Efectos de entrada al hacer scroll
-- Hover effects en elementos interactivos
-- Animación flotante del avatar
-
-### Interactividad
-- Descarga de CV en formato texto
-- Enlaces directos a WhatsApp y email
-- Efectos visuales en cards de proyectos
-
-## 📱 Responsive Design
-
-El portafolio está optimizado para:
-- **Desktop**: 1200px+
-- **Tablet**: 768px - 1199px
-- **Mobile**: 320px - 767px
-
-## 🔧 Configuración Avanzada
-
-### Agregar un CV en PDF
-1. Coloca tu archivo PDF en la carpeta `assets/`
-2. Modifica la función `downloadCV()` en `scripts/main.js`
-3. Cambia la URL del blob por la ruta de tu PDF
-
-### Integrar con APIs
-- Agregar formulario de contacto
-- Integrar con servicios de email
-- Conectar con APIs de redes sociales
-
-### Optimización SEO
-- Agregar meta tags
-- Optimizar imágenes
-- Implementar schema markup
-
-## 📞 Información de Contacto
-
-- **Email**: edwinmejia4556@gmail.com
-- **WhatsApp**: +502 5722-3341
-- **GitHub**: [Tu GitHub]
-- **LinkedIn**: [Tu LinkedIn]
-
-## 📄 Licencia
-
-Este proyecto es de uso libre. Puedes modificarlo y usarlo para tu propio portafolio.
-
-## 🤝 Contribuciones
-
-Si encuentras algún error o tienes sugerencias de mejora, no dudes en contactarme.
-
----
-
-**Desarrollado con ❤️ por Edwin Mejía** 
+GitHub Pages desde la rama `main`. Ver `DEPLOYMENT_GUIDE.md`.
