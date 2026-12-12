@@ -1,21 +1,23 @@
 /* =========================================================
    Edwin Mejía · portafolio retro / pixel
-   Tema oscuro = fósforo ámbar · tema claro = papel viejo
+   Tema oscuro = fósforo verde · tema claro = papel viejo con verde lima
    ========================================================= */
 
 :root {
-    --bg: #14110f;
-    --bg-2: #1c1815;
-    --bg-3: #262019;
-    --panel: rgba(20, 17, 15, 0.88);
-    --ink: #efe6d2;
-    --ink-2: #c3b7a0;
-    --muted: #8f8471;
-    --line: #3d352c;
-    --accent: #ffb347;
-    --accent-ink: #1a1208;
-    --accent-2: #7cf2b0;
-    --accent-3: #ff6b8b;
+    --bg: #0c120f;
+    --bg-2: #111a16;
+    --bg-3: #18251f;
+    --panel: rgba(12, 18, 15, 0.9);
+    --ink: #e6f2ea;
+    --ink-2: #b5cbbd;
+    --muted: #7f9a8b;
+    --line: #24382e;
+    --accent: #0de76f;
+    --accent-fill: #0de76f;
+    --accent-ink: #062d20;
+    --accent-2: #5fd39a;
+    --accent-2-ink: #062d20;
+    --accent-3: #1d7a4c;
     --hard-shadow: #000;
     --scanline: rgba(0, 0, 0, 0.16);
 
@@ -38,12 +40,14 @@
     --panel: rgba(246, 240, 228, 0.92);
     --ink: #241d16;
     --ink-2: #4a3f31;
-    --muted: #6f6250;
+    --muted: #655847;
     --line: #c4b597;
-    --accent: #b4520f;
-    --accent-ink: #fff7ea;
-    --accent-2: #1f7a55;
-    --accent-3: #b8304f;
+    --accent: #0b6b3a;
+    --accent-fill: #0de76f;
+    --accent-ink: #114641;
+    --accent-2: #114641;
+    --accent-2-ink: #e5fff1;
+    --accent-3: #0de76f;
     --hard-shadow: #241d16;
     --scanline: rgba(60, 40, 20, 0.05);
     color-scheme: light;
@@ -57,12 +61,14 @@
         --panel: rgba(246, 240, 228, 0.92);
         --ink: #241d16;
         --ink-2: #4a3f31;
-        --muted: #6f6250;
+        --muted: #655847;
         --line: #c4b597;
-        --accent: #b4520f;
-        --accent-ink: #fff7ea;
-        --accent-2: #1f7a55;
-        --accent-3: #b8304f;
+        --accent: #0b6b3a;
+        --accent-fill: #0de76f;
+        --accent-ink: #114641;
+        --accent-2: #114641;
+        --accent-2-ink: #e5fff1;
+        --accent-3: #0de76f;
         --hard-shadow: #241d16;
         --scanline: rgba(60, 40, 20, 0.05);
         color-scheme: light;
@@ -133,7 +139,7 @@ ol {
 }
 
 ::selection {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
 }
 
@@ -143,7 +149,7 @@ ol {
     top: -60px;
     z-index: 10000;
     padding: 8px 12px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
     font-family: var(--font-pixel);
     text-decoration: none;
@@ -220,7 +226,7 @@ ol {
 }
 
 .dots i:nth-child(2) {
-    background: var(--accent);
+    background: var(--accent-fill);
 }
 
 .dots i:nth-child(3) {
@@ -254,7 +260,7 @@ ol {
 }
 
 .btn-primary {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
 }
 
@@ -283,12 +289,12 @@ ol {
 }
 
 .mini-btn--accent {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
 }
 
 .mini-btn--accent:hover {
-    background: var(--accent);
+    background: var(--accent-fill);
     filter: brightness(1.08);
 }
 
@@ -391,7 +397,7 @@ ol {
 .nav-link:hover,
 .nav-link.active {
     color: var(--accent-ink);
-    background: var(--accent);
+    background: var(--accent-fill);
 }
 
 /* ---------- Hero ---------- */
@@ -556,7 +562,7 @@ ol {
     font-family: var(--font-pixel);
     font-size: 0.8rem;
     color: var(--accent-ink);
-    background: var(--accent);
+    background: var(--accent-fill);
 }
 
 .hero-lead {
@@ -775,7 +781,7 @@ ol {
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--accent-ink);
-    background: var(--accent);
+    background: var(--accent-fill);
     border: 2px solid var(--ink);
     box-shadow: 0 5px 0 var(--ink), 0 5px 0 2px var(--hard-shadow);
     transform: translateY(-3px);
@@ -818,7 +824,7 @@ ol {
     font-size: 1rem;
     line-height: 1.2;
     background: var(--accent-ink);
-    color: var(--accent);
+    color: var(--accent-fill);
 }
 
 @keyframes blink-soft {
@@ -914,13 +920,13 @@ ol {
 .tc-kicker {
     font-size: clamp(1rem, 2.5vw, 1.4rem);
     letter-spacing: 0.4em;
-    color: #ffb347;
+    color: #0de76f;
 }
 
 .tc-num {
     font-size: clamp(4rem, 14vw, 9rem);
     line-height: 1;
-    text-shadow: 6px 6px 0 #ff6b8b, 12px 12px 0 rgba(0, 0, 0, 0.5);
+    text-shadow: 6px 6px 0 #114641, 12px 12px 0 rgba(0, 0, 0, 0.5);
     animation: pop-in 0.35s steps(4);
 }
 
@@ -928,7 +934,7 @@ ol {
     margin-top: 18px !important;
     font-family: var(--font-crt);
     font-size: clamp(1.4rem, 3vw, 2rem);
-    color: #7cf2b0;
+    color: #0de76f;
 }
 
 .tc-rarity {
@@ -1144,12 +1150,13 @@ ol {
     place-items: center;
     font-size: 1.25rem;
     color: var(--accent-ink);
-    background: var(--accent);
+    background: var(--accent-fill);
     border: 2px solid var(--ink);
 }
 
 .slot--rare i {
     background: var(--accent-2);
+    color: var(--accent-2-ink);
 }
 
 .slot--rare::after {
@@ -1463,7 +1470,7 @@ ol {
     top: 6px;
     width: 16px;
     height: 16px;
-    background: var(--accent);
+    background: var(--accent-fill);
     border: 2px solid var(--ink);
 }
 
@@ -1655,11 +1662,11 @@ ol {
 /* Proyecto destacado: ocupa dos columnas */
 .card--featured {
     border-color: var(--accent);
-    box-shadow: 4px 4px 0 var(--accent);
+    box-shadow: 4px 4px 0 var(--accent-fill);
 }
 
 .card--featured:hover {
-    box-shadow: 7px 7px 0 var(--accent);
+    box-shadow: 7px 7px 0 var(--accent-fill);
 }
 
 @media (min-width: 720px) {
@@ -1770,7 +1777,7 @@ ol {
     height: 44px;
     display: grid;
     place-items: center;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
     border: 2px solid var(--ink);
     box-shadow: 3px 3px 0 var(--hard-shadow);
@@ -1794,7 +1801,7 @@ ol {
     transform: translate(-50%, -20px);
     padding: 6px 14px;
     background: var(--accent-2);
-    color: #0d1a14;
+    color: var(--accent-2-ink);
     border: 2px solid var(--ink);
     box-shadow: 3px 3px 0 var(--hard-shadow);
     font-family: var(--font-crt);

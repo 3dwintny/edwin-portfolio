@@ -194,10 +194,10 @@
     // =========================================================
     var colors = {};
     function readColors() {
-        colors.accent = cssVar('--accent') || '#ffb347';
-        colors.accent2 = cssVar('--accent-2') || '#7cf2b0';
-        colors.accent3 = cssVar('--accent-3') || '#ff6b8b';
-        colors.bg = cssVar('--bg-2') || '#1c1815';
+        colors.accent = cssVar('--accent') || '#0de76f';
+        colors.accent2 = cssVar('--accent-2') || '#5fd39a';
+        colors.accent3 = cssVar('--accent-3') || '#1d7a4c';
+        colors.bg = cssVar('--bg-2') || '#111a16';
     }
     readColors();
 
@@ -491,14 +491,14 @@
             for (; drawn < target; drawn++) {
                 var c = cells[drawn];
                 if (cover) {
-                    ctx.fillStyle = drawn % 9 === 0 ? '#ffb347' : '#0b0906';
+                    ctx.fillStyle = drawn % 9 === 0 ? '#0de76f' : '#08100c';
                     ctx.fillRect(c.x, c.y, 1, 1);
                 } else {
                     ctx.clearRect(c.x, c.y, 1, 1);
                 }
             }
             if (cover && drawn >= total) {
-                ctx.fillStyle = '#0b0906';
+                ctx.fillStyle = '#08100c';
                 ctx.fillRect(0, 0, cols, rows);
             }
             if (drawn < total) requestAnimationFrame(frame);
